@@ -5,7 +5,7 @@
 ! -
 
 !#define main_font RobotoMono Nerd Font:pixelsize=24:antialias=true:autohint=true
-#define main_font JetBrainsMono Nerd Font:pixelsize=24:antialias=true:autohint=true
+#define main_font JetBrainsMono Nerd Font:size=16:antialias=true:autohint=true
 
 #define color_norm_bg 	  #222222
 #define color_norm_border #222222
@@ -17,24 +17,26 @@
 #define color_sel_border  #ffffff
 !#define color_sel_border  #ff2c2c
 
+Xft.dpi: 192
 Xcursor.theme: Breeze
+Xcursor.size: 48
 
 ! dwm
-dwm.borderpx:             2
+dwm.borderpx:             4
 dwm.normbgcolor:          color_norm_bg
 dwm.normbordercolor:      color_norm_border
 dwm.normfgcolor:          color_norm_fg
 dwm.selfgcolor:           color_sel_fg
 dwm.selbordercolor:       color_sel_border
 dwm.selbgcolor:           color_sel_bg
-dwm.mfact:		  0.5
-dwm.showbar:		  1
-dwm.topbar:		  1
-dwm.smartgaps:		  0
-dwm.gappih:		  10
-dwm.gappiv:		  10
-dwm.gappoh:		  10
-dwm.gappov:		  10
+dwm.mfact:		          0.5
+dwm.showbar:		      1
+dwm.topbar:		          1
+dwm.smartgaps:		      0
+dwm.gappih:		          20
+dwm.gappiv:		          20
+dwm.gappoh:		          20
+dwm.gappov:		          20
 
 
 ! st 

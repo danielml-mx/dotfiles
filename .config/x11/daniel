@@ -27,15 +27,16 @@ dwm.normfgcolor:          color_norm_fg
 dwm.selfgcolor:           color_sel_fg
 dwm.selbordercolor:       color_sel_border
 dwm.selbgcolor:           color_sel_bg
-dwm.mfact:		  0.5
-dwm.showbar:		  1
-dwm.topbar:		  1
-dwm.smartgaps:		  0
-dwm.gappih:		  10
-dwm.gappiv:		  10
-dwm.gappoh:		  10
-dwm.gappov:		  10
-
+dwm.mfact:		          0.5
+dwm.showbar:		      1
+dwm.topbar:		          1
+dwm.smartgaps:		      0
+dwm.gappih:		          10
+dwm.gappiv:		          10
+dwm.gappoh:		          10
+dwm.gappov:		          10
+dwm.vertpad:		      10
+dwm.sidepad:		      10
 
 ! st 
 st.font:                 main_font

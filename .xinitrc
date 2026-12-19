@@ -33,10 +33,10 @@ xset r rate 300 50
 
 ## Speed up trackpoint
 # https://wiki.archlinux.org/title/TrackPoint
-xinput set-prop "Elan TrackPoint" "libinput Accel Speed" 1
+#xinput set-prop "TPPS/2 ALPS TrackPoint" "libinput Accel Speed" 1
 
 # Enable reverse/natural scrolling
-xinput set-prop "Elan Touchpad" "libinput Natural Scrolling Enabled" 1
+xinput set-prop "SYNA8006:00 06CB:CD8B Touchpad" "libinput Natural Scrolling Enabled" 1
 
 ## Extra touchscreen processing
 touchegg &

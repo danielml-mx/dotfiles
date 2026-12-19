@@ -72,8 +72,10 @@ bindkey '^[[M' kill-word
 
 # update terminal title after every cd
 # https://joshtronic.com/2022/02/27/how-to-run-a-command-after-changing-directories-in-zsh/
+# (this must also be changed in lfcd & lfrc for a more complete experience)
 function cd {
-	builtin cd "$@" && echo -ne "\033]0;$(pwd | sed "s|^$HOME|~|") - $cTERM\007"
+	#builtin cd "$@" && echo -ne "\033]0;$(pwd | sed "s|^$HOME|~|") - $cTERM\007"
+	builtin cd "$@" && echo -ne "\033]0;$(pwd | awk -F '/' '{print $NF}')/ - $cTERM\007"
 }
 
 # Basic auto/tab complete
@@ -109,7 +111,9 @@ lfcd () {
         [ -d "$dir" ] && [ "$dir" != "$(pwd)" ] && cd "$dir"
 	rm -f $tmp
     fi
-    echo -ne "\033]0;$(pwd | sed "s|^$HOME|~|") - $cTERM\007"
+
+    #echo -ne "\033]0;$(pwd | sed "s|^$HOME|~|") - $cTERM\007"
+	echo -ne "\033]0;$(pwd | awk -F '/' '{print $NF}')/ - $cTERM\007"
 }
 
 # Same for yazi (currently unused)
@@ -193,6 +197,7 @@ alias poweroff="sudo poweroff"
 alias smci="sudo make clean install"
 alias smi="sudo make install"
 alias wifi="sudo wpa_cli status | grep ssid"
+alias nb="newsboat"
 
 # Open configs
 alias zrc="$EDITOR $ZDOTDIR/.zshrc && source $ZDOTDIR/.zshrc"
@@ -201,6 +206,7 @@ alias xrc="$EDITOR ~/.xinitrc"
 alias xres="$EDITOR $XRESOURCES && xrdb $XRESOURCES"
 alias lfrc="$EDITOR ~/.config/lf/lfrc"
 alias vrc="$EDITOR $MYVIMRC"
+alias nvrc="cd $XDG_CONFIG_HOME/nvim/ && $EDITOR init.lua"
 alias dwmrc="cd ~/downs/repos/suckless/dwm && $EDITOR config.def.h"
 alias stc="cd ~/downs/repos/suckless/st && $EDITOR config.def.h"
 alias picomrc="$EDITOR ~/.config/picom/picom.conf"

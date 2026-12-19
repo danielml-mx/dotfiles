@@ -23,7 +23,7 @@ syncthing --no-browser &
 setxkbmap latam
 setxkbmap -option caps:swapescape
 setxkbmap -option compose:paus
-xmodmap -e "keycode 135 = Super_R"
+#xmodmap -e "keycode 135 = Super_R"
 xmodmap -e "keycode 107 = Super_R"
 #numlockx on
 xset r rate 300 50
@@ -34,6 +34,9 @@ xset r rate 300 50
 ## Speed up trackpoint
 # https://wiki.archlinux.org/title/TrackPoint
 xinput set-prop "Elan TrackPoint" "libinput Accel Speed" 1
+
+# Enable reverse/natural scrolling
+xinput set-prop "Elan Touchpad" "libinput Natural Scrolling Enabled" 1
 
 ## Extra touchscreen processing
 touchegg &

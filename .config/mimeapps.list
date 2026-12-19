@@ -18,6 +18,7 @@ image/svg+xml=sxiv.desktop;
 image/vnd.microsoft.icon=sxiv.desktop
 application/pdf=sioyek.desktop;
 application/epub+zip=sioyek.desktop;
+inode/x-empty=nvim.desktop;
 text/plain=nvim.desktop;
 text/xml=nvim.desktop;
 text/x-shellscript=nvim.desktop;
@@ -34,6 +35,8 @@ application/x-pkt=CiscoPacketTracer-9.0.0.desktop
 application/x-pkz=CiscoPacketTracer-9.0.0.desktop
 application/x-pksz=CiscoPacketTracer-9.0.0.desktop
 x-scheme-handler/postman=Postman.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/rpi-imager=com.raspberrypi.rpi-imager-uri-handler.desktop
 
 [Added Associations]
 img/png=sxiv.desktop;nsxiv.desktop;
@@ -41,4 +44,6 @@ application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoff
 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop;
 application/vnd.ms-excel.sheet.macroenabled.12=libreoffice-calc.desktop;excel365.desktop;
 application/vnd.openxmlformats-officedocument.presentationml.presentation=libreoffice-impress.desktop;
-application/pdf=librewolf.desktop;
+application/pdf=com.github.xournalpp.xournalpp.desktop;librewolf.desktop;
+application/atom+xml=librewolf.desktop;
+application/rss+xml=librewolf.desktop;

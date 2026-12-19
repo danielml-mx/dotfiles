@@ -114,10 +114,12 @@ source $XDG_CONFIG_HOME/vim/indices.vim		" personal file with every index file I
     lua require('render-markdown').setup({file_types = { 'markdown', 'vimwiki' }, })
     lua vim.treesitter.language.register('markdown', 'vimwiki')
     lua require('render-markdown').setup({heading = { sign = false },})
+    lua require("nvim-treesitter.configs").setup({ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "yaml", "python", "javascript", "typescript", "tsx", "html", "css", "json", "go", "gomod", "gosum", "gowork", "hyprlang"}})
+    autocmd BufRead,BufNewFile */mango/*.conf setfiletype hyprlang
+    let g:cssColorFileTypes = 'css,scss,sass,html,hyprlang'
 endif
 
 " TODO https://github.com/olimorris/codecompanion.nvim/discussions/1691
-lua require("nvim-treesitter.configs").setup({ ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "yaml", "python", "javascript", "typescript", "tsx", "html", "css", "json", "go", "gomod", "gosum", "gowork"}})
 
 " Filetype-specific settings
 

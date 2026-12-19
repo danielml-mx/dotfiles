@@ -32,7 +32,7 @@
     height = 300
 
     # Position the notification in the top right corner
-    origin = top-right
+    origin = top-center
 
     # Offset from the origin
     offset = 10x50
@@ -312,15 +312,15 @@
 
     background = "#222222ff" 	 # Default: "#222222" "#285577"
     foreground = "#ffffff"	 # Default: "#ffffff"
-    frame_color = "#fff000"	       
+    frame_color = "#ffffff"	       
     timeout = 6			 # 10
     # Icon for notifications with low urgency, uncomment to enable
     #icon = /path/to/icon
 
 [urgency_normal]
-    background = "#222222bb" 	 # Default: "#222222" "#285577"
+    background = "#222222ff" 	 # Default: "#222222" "#285577"
     foreground = "#ffffff"	 # Default: "#ffffff"
-    frame_color = "#1e7df0bf"	       
+    frame_color = "#ffffff"	       
     timeout = 6			 # 10
     # Icon for notifications with normal urgency, uncomment to enable
     #icon = /path/to/icon

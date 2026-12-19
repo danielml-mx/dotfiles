@@ -2,7 +2,7 @@
 # Based heavily on https://github.com/cirala/lfimg and https://github.com/cirala/lfimg/blob/master/preview
 
 case "$1" in 
-	*rsa*|*ssh*|*gpg*|*.git/config|*.dotfile-manager*/config|*pam-gnupg) 
+	*rsa*|*ssh*|*gpg*|*.git/config|*.dotfile-manager*/config|*pam-gnupg|*.env*) 
 		echo "Private file"
 		exit;;
 esac
@@ -13,7 +13,6 @@ ft=$( file --mime-type "$1" -b )
 preview()
 {
 	# https://github.com/jstkdng/ueberzugpp/issues/171
-	#if [ -n "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ]; then
 	file=$1
 	w=$2
 	h=$3

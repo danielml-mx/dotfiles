@@ -9,9 +9,11 @@ monitors=$( xrandr -q | awk '$2 == "connected" {print $1}' | grep -v $primary )	
 
 # if there are no monitors, exit
 [ $(echo $monitors | wc -w ) -eq 0 ] && exit
+
 # TODO: if a monitor is detected but unplugged, turn it off
 # automatically
 # logic will depend upon comparing xrandr -q and xrand --listactive monitors
+xrandr --output $(xrandr --listactivemonitors | awk '{print $4}' | grep -v $primary) --off 
 
 # if there is more than one monitor, use dmenu to select
 # which one to project to
@@ -40,5 +42,8 @@ case $option in
 	;;
 esac
 
+# xinput list
+# xinput map-to-output 12 eDP-1
+xinput map-to-output "Wacom Pen and multitouch sensor Finger" eDP-1
 
-
+~/.local/bin/wallpaper

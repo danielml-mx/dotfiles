@@ -17,12 +17,19 @@ elif [ $DISPLAY ]; then
     #ffmpeg -f x11grab -r 25 -s 1920x1080 -i :0.0+0,0 -f pulse -i "alsa_input.usb-ZOOM_Corporation_H1n_000000000000-00.analog-stereo" -vcodec libx264 -crf 0 -preset ultrafast -acodec pcm_s16le $name
     ffmpeg \
     -f x11grab -r 60 -s 1920x1080 -i :0.0+0,0 \
-    -f pulse -i bluez_output.8C_0D_D9_E7_58_6F.1.monitor \
+    -f pulse -i default \
     -c:v libx264 -crf 0 -preset ultrafast \
     -c:a pcm_s16le \
     "$name"
 fi
+#-f x11grab -r 60 -s 1920x1080 -i :0.0+0,1080 \
 
 
 # Audio only
-ffmpeg -f pulse -i "alsa_input.usb-ZOOM_Corporation_H1n_000000000000-00.analog-stereo" -crf 0 -preset ultrafast -ac 2 output.mpg
+#ffmpeg -f pulse -i "alsa_input.usb-ZOOM_Corporation_H1n_000000000000-00.analog-stereo" -crf 0 -preset ultrafast -ac 2 output.mpg
+
+# Video only
+#ffmpeg \
+#    -f x11grab -r 60 -s 1920x1080 -i :0.0+0,1080 \
+#    -c:v libx264 -crf 0 -preset ultrafast \
+#    "$name"

@@ -22,6 +22,7 @@ export XRESOURCES=$XDG_CONFIG_HOME/x11/$USER
 #export GTK2_RC_FILES=$XDG_CONFIG_HOME/gtk-2.0/gtkrc
 #export GTK2_THEME=Graphite
 export GTK2_RC_FILES=$XDG_DATA_HOME/themes/Graphite-Dark/gtk-2.0/gtkrc
+export GTK_THEME=Adwaita:dark       # to fix, some programs seem to require it, might be dbus related
 export GNUPGHOME=$XDG_DATA_HOME/gnupg
 export ZDOTDIR=$XDG_CONFIG_HOME/zsh
 export LESSHISTFILE=/dev/null
@@ -68,7 +69,7 @@ export VISUAL=nvim
 
 # Personal variables
 #export WALLS_DIR=$HOME/downs/wallpapers/mty_bw.jpg
-export WALLS_DIR=$HOME/downs/wallpapers/sopranos/tony.jpg
+export WALLS_DIR=$HOME/downs/wallpapers/IMG_1718.JPG
 export LOCK_WALLPAPER=/tmp/lockwall.png
 
 # Temporary sioyek fix

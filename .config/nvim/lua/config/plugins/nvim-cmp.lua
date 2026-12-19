@@ -76,7 +76,7 @@ return {
 
         -- Never display automatically for prose documents
         -- cmp.setup.filetype({ "markdown", "text", "tex", "rmd", "" }, {
-        cmp.setup.filetype({ "text", "" }, {
+        cmp.setup.filetype({ "text", "gitcommit", "gitrebase", "", "markdown" }, {
             completion = { autocomplete = false },
         })
 

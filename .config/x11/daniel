@@ -37,6 +37,8 @@ dwm.gappih:		          20
 dwm.gappiv:		          20
 dwm.gappoh:		          20
 dwm.gappov:		          20
+dwm.vertpad:		      20
+dwm.sidepad:		      20
 
 
 ! st 

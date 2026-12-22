@@ -1,0 +1,39 @@
+#!/usr/bin/zsh
+
+# Script que utilizo para mantener mis dotfiles consistentes a través de los
+# dispositivos (branches) que uso.
+
+# Más información disponible aquí:
+# - https://danielml.mx/posts/como-respaldar-tus-archivos-de-configuracion-de-linux-dotfiles-con-git-github/
+
+alias dots='/usr/bin/git --git-dir="$HOME/.config/.dotfile-manager" --work-tree="$HOME"'
+
+curr_branch=$( dots branch --show-current )
+
+case $curr_branch in
+    master|main)
+
+        branches=$( dots branch | tail -n 1 | awk '{print $2}' )
+        echo "You are currently on master/main."
+
+        echo $branches | nl
+
+        echo "Please select an additional branch to commit to (#): " 
+        read other_branch_num
+        other_branch=$(echo $branches | sed -n "$other_branch_num p")
+        ;;
+    *)
+        other_branch=$( dots branch | head -n 1 | xargs )
+        ;;
+esac
+
+echo "Committing on $curr_branch and $other_branch"
+sleep 2
+
+dots commit
+dots switch $other_branch
+dots cherry-pick $curr_branch
+dots push
+dots switch $curr_branch
+dots push
+

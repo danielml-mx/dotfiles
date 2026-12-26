@@ -1,0 +1,23 @@
+#!/bin/sh
+
+# Script para demostrar teclas presionadas. Para usarse con
+# presentaciones, demostraciones, grabaciones
+
+# Dependencias:
+# - screenkey (xorg)
+# - wayshowkey (wayland)
+
+if [ $WAYLAND_DISPLAY ]; then
+    killall wayshowkey && exit
+    wayshowkey -a left -a bottom -F "sans 72" -H 1 -t 500 -s "#fff000"
+elif [ $DISPLAY ]; then
+    killall screenkey && exit
+    screenkey --font-color yellow -g 300x600+810+500
+else
+	echo "Error: No Wayland or X11 display detected" >&2
+	exit 1
+fi
+
+
+
+

@@ -1,9 +1,23 @@
 #!/usr/bin/zsh
 
-source ~/.zprofile		# uncomment if you're going to be changing the lockscreen from profile
+# Script que utilizo para bloquear la pantalla.
 
-# rrggbbaa
-# https://hashnode.com/-post/understanding-rrggbbaa-color-notation-cisvdr52x088fwt53h1drf6m2
+# Dependencias:
+# - zsh
+# - xorg-xrdb
+# - i3lock-color (xorg)
+# - swaylock (wayland)
+
+# Asume variables de entorno:
+# - LOCK_WALLPAPER: 
+#   * ubicación + nombre donde está la imagen de
+#     bloqueo de pantalla
+#   * ej. /tmp/lockwall.png
+
+# Para obtener $LOCK_WALLPAPER más actualizado
+source ~/.zprofile
+
+# Colores en rrggbbaa
 IMG=${LOCK_WALLPAPER}
 FOREGROUND=$( xrdb -get lockscreen.foreground )ff
 HIGHLIGHT=$( xrdb -get lockscreen.highlight )bf
@@ -14,7 +28,8 @@ BACKGROUND=$( xrdb -get lockscreen.background )bf
 FONT=$( xrdb -get lockscreen.font | cut -d: -f1 )
 
 if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
-    swaylock -t -n -e --clock \
+    # TODO: buscar algo mejor que swaylock
+    swaylock -t -n -e \
     -i $IMG \
     --inside-ver-color=$BACKGROUND \
     --inside-wrong-color=$WRONG \
@@ -29,39 +44,14 @@ if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
     --layout-bg-color=00000000 \
     --layout-text-color=00000000 \
     --layout-border-color=00000000 \
-    --timestr="%H | %M" \
-    --datestr="%a, %d %b" \
     --text-clear="" \
     --text-caps-lock="" \
     --text-ver="" \
     --text-wrong="" \
     --line-uses-inside \
-    --indicator \
-    --clock \
     --font="$FONT" \
     --color=000000ff \
     $@
-    #swaylock -t -n -e --clock \
-    #-i $IMG \
-    #--inside-ver-color=$BACKGROUND \
-    #--inside-wrong-color=$WRONG \
-    #--inside-color=$BACKGROUND \
-    #--ring-ver-color=$VERIFIED \
-    #--ring-wrong-color=$WRONG \
-    #--ring-color=$RINGCOLOR \
-    #--key-hl-color=$HIGHLIGHT \
-    #--bs-hl-color=$HIGHLIGHT \
-    #--separator-color=00000000 \
-    #--text-color=$FOREGROUND \
-    #--timestr="%H | %M" \
-    #--datestr="%a, %d %b" \
-    #--line-uses-inside \
-    #--indicator \
-    #--text-clear "" \
-    #--clock \
-    #--font="$FONT" \
-    #--color=000000ff \
-    #$@
 else
     i3lock -t -n -e --force-clock \
     -i $IMG \
@@ -103,5 +93,4 @@ else
     --pass-media-keys --pass-screen-keys --pass-volume-keys \
     $@
 fi
-#light -I
-#light -S 50
+

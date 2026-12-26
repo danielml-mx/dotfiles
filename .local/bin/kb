@@ -1,5 +1,16 @@
 #!/bin/sh
 
+# Script que utilizo para cambiar de esquema de teclado
+
+# Dependencias:
+# - xorg-setxkbmap (xorg)
+# - xorg-xmodmap (xorg)
+# - xorg-xset (xorg)
+# - xorg-xinput (xorg)
+# - mango/mmsg (wayland, cada compositor debería tener su propia
+#              estanza en este script dado cómo funciona Wayland)
+
+
 if [ $WAYLAND_DISPLAY ]; then
     wm="$XDG_CURRENT_DESKTOP"
     if [ "$wm" = "mango" ]; then
@@ -10,7 +21,6 @@ if [ $WAYLAND_DISPLAY ]; then
 elif [ $DISPLAY ]; then
     layout=$( setxkbmap -query | grep layout | cut -d' ' -f6 )
 
-    # TODO: no hardcodear dwm
     wm="dwm"
 
     # lógica: si es us, alternar a latam; si es latam, alternar a us
@@ -28,7 +38,6 @@ elif [ $DISPLAY ]; then
     # Restaurar personalizaciones de inputs
     setxkbmap -option caps:swapescape
     setxkbmap -option compose:paus
-    #xmodmap -e "keycode 135 = Super_R"
     xmodmap -e "keycode 107 = Super_R"
     #numlockx on
     xset r rate 300 50

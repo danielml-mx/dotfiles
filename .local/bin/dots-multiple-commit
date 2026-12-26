@@ -32,6 +32,7 @@ sleep 2
 
 dots commit
 dots switch $other_branch
+dots pull
 dots cherry-pick $curr_branch
 dots push
 dots switch $curr_branch

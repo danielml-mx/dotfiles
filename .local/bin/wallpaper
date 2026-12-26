@@ -3,18 +3,24 @@
 # Programa que utilizo para establecer fondo de pantalla
 
 # Dependencias:
+# - zsh
 # - hsetroot
 # - swaybg (wayland)
 
 # Asume variables de entorno:
-# - WALLS_DIR: directorio de imágenes utilizables como fondo,
-#              puede apuntar a una sola imagen
+# - WALLS_DIR: 
+#   * directorio de imágenes utilizables como fondo, 
+#     puede apuntar a una sola imagen
+#   * ej. $HOME/wallpaper.jpg
+# - LOCK_WALLPAPER: 
+#   * ubicación + nombre donde irá la imagen de
+#     bloqueo de pantalla
+#   * ej. /tmp/lockwall.png
 
 source ~/.zprofile
 
 WALL=$( find $WALLS_DIR -type f | shuf -n 1 - )
 
-# Assumes $WALLS_DIR points to image/image dir
 if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
     hsetroot -cover $WALL -blur 3 -write $LOCK_WALLPAPER
     swaybg -i $WALL &

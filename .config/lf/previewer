@@ -12,22 +12,19 @@ ft=$( file --mime-type "$1" -b )
 
 preview()
 {
-	# https://github.com/jstkdng/ueberzugpp/issues/171
-	file=$1
-	w=$2
-	h=$3
-	x=$4
-	y=$5
+    file=$1
+    w=$2
+    h=$3
+    x=$4
+    y=$5
 
-	if [ $WAYLAND_DISPLAY ]; then
-		kitten icat --silent --stdin no --transfer-mode file --place "${w}x${h}@${x}x${y}" "$file" < /dev/null > /dev/tty
-		exit 1
-	elif [ $DISPLAY ]; then
-		printf '{"action": "add", "identifier": "PREVIEW", "x": "%s", "y": "%s", "width": "%s", "height": "%s", "scaler": "contain", "path": "%s"}\n' "$x" "$y" "$(($w-1))" "$(($h-1))" "$file" > "$FIFO_PREVIEWER"
-		exit 1
-	else
-		exiftool "$1"
-	fi
+    if [ -n "$DISPLAY" ] && command -v ueberzugpp >/dev/null 2>&1; then
+        printf '{"action":"add","identifier":"PREVIEW","x":%s,"y":%s,"width":%s,"height":%s,"scaler":"fit_contain","path":"%s"}\n' \
+            "$x" "$y" "$(($w-1))" "$(($h-1))" "$file" > "$FIFO_PREVIEWER"
+        exit 1
+    else
+        exiftool "$file"
+    fi
 }
 
 CACHE="$HOME/.cache/lf/thumbnail.$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f "$1")" | sha256sum | awk '{print $1}'))"

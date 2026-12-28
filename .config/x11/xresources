@@ -9,7 +9,7 @@
 
 #define color_norm_bg 	  #222222
 #define color_norm_border #222222
-#define color_norm_fg 	  #fff000
+#define color_norm_fg 	  #ffffff
 #define color_sel_fg      #121212
 #define color_sel_bg      #fff000
 !#define color_sel_border  #fffd00
@@ -76,7 +76,7 @@ Sxiv.font:		main_font
 
 !dmenu
 dmenu.background: 	color_norm_bg
-dmenu.foreground: 	color_sel_border
+dmenu.foreground: 	color_norm_fg
 !dmenu.foreground: 	color_sel_bg
 dmenu.selbackground: 	color_sel_border
 !dmenu.selbackground: 	#ff0

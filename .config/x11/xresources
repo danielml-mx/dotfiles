@@ -9,12 +9,12 @@
 
 #define color_norm_bg 	  #222222
 #define color_norm_border #222222
-#define color_norm_fg 	  #ffffff
+#define color_norm_fg 	  #fff000
 #define color_sel_fg      #121212
-#define color_sel_bg      #ffffff
+#define color_sel_bg      #fff000
 !#define color_sel_border  #fffd00
 !#define color_sel_border  #f7b83d
-#define color_sel_border  #ffffff
+#define color_sel_border  #fff000
 !#define color_sel_border  #ff2c2c
 
 Xft.dpi: 192

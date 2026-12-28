@@ -18,7 +18,7 @@ export XDG_DOWNLOAD_DIR=$HOME/downs ##
 #export XAUTHORITY=$XDG_DATA_HOME/Xauthority
 export XAUTHORITY=$XDG_RUNTIME_DIR/Xauthority
 #export XRESOURCES=$XDG_CONFIG_HOME/x11/Xresources
-export XRESOURCES=$XDG_CONFIG_HOME/x11/$USER
+export XRESOURCES=$XDG_CONFIG_HOME/x11/xresources
 #export GTK2_RC_FILES=$XDG_CONFIG_HOME/gtk-2.0/gtkrc
 #export GTK2_THEME=Graphite
 export GTK2_RC_FILES=$XDG_DATA_HOME/themes/Graphite-Dark/gtk-2.0/gtkrc
@@ -69,7 +69,7 @@ export VISUAL=nvim
 
 # Personal variables
 #export WALLS_DIR=$HOME/downs/wallpapers/mty_bw.jpg
-export WALLS_DIR=$HOME/downs/wallpapers/IMG_1718.JPG
+export WALLS_DIR=$HOME/downs/wallpapers/my_lion.png
 export LOCK_WALLPAPER=/tmp/lockwall.png
 
 # Temporary sioyek fix

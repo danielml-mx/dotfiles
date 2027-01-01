@@ -1,8 +1,4 @@
-! BLACK & WHITE !
-! also change:
-! - dunstrc
-! - spicetify
-! -
+! Personal preferences for Xresources !
 
 !#define main_font RobotoMono Nerd Font:pixelsize=24:antialias=true:autohint=true
 #define main_font JetBrainsMono Nerd Font:size=16:antialias=true:autohint=true
@@ -11,10 +7,10 @@
 #define color_norm_border #222222
 #define color_norm_fg 	  #ffffff
 #define color_sel_fg      #121212
-#define color_sel_bg      #fff000
+#define color_sel_bg      #dabb7b
 !#define color_sel_border  #fffd00
 !#define color_sel_border  #f7b83d
-#define color_sel_border  #fff000
+#define color_sel_border  #dabb7b
 !#define color_sel_border  #ff2c2c
 
 Xft.dpi: 192

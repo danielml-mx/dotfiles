@@ -5,7 +5,7 @@
 
 if [ $WAYLAND_DISPLAY ]; then
 	wm=$XDG_CURRENT_DESKTOP
-	grim -g "$(slurp -d -b 00000000 -c ffffff)" "$name"
+	grim -g "$(slurp -d)" "$name"
 	wl-copy --type image/png < "$name"
 elif [ $DISPLAY ]; then
 	wm=dwm
@@ -16,8 +16,7 @@ else
 	exit 1
 fi
 
-action=$( dunstify -a $wm "Screenshot" "Saved as $(echo "$name") and copied to clipboard." -I "$name" -A "default,Open in SXIV" )
+action=$( dunstify -a $wm "Screenshot" "Saved as $(echo "$name") and copied to clipboard." -I "$name" -A "default,Open" )
 
 [ $action = "default" ] && xdg-open "$name"
-
 

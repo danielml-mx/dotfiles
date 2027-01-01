@@ -2,12 +2,12 @@
 
 #https://askubuntu.com/questions/1192981/why-isnt-tilde-recognised-as-home-folder-in-this-case
 
-[ -z "$1" ] && name=~/vids/$(date +'screencapture-%m%d%y-%H%M%S.mp4') || name=$1
+[ -z "$1" ] && name=~/refs/vids/$(date +'screencapture-%m%d%y-%H%M%S.mp4') || name=$1
 
 if [ $WAYLAND_DISPLAY ]; then
-    notify-send -a "mango" "Screen capturing" "Starting screen recording "$name"" 
+    killall wf-recorder && dunstify -a "$XDG_CURRENT_DESKTOP" "Screen capturing" "Recording stopped" && exit
+    notify-send -a "$XDG_CURRENT_DESKTOP" "Screen capturing" "Starting screen recording "$name"" 
     wf-recorder --audio --file="$name"
-    #notify-send -a "mango" "Screen capturing" "Recording stopped" 
 
 elif [ $DISPLAY ]; then
     # TODO: ver si se puede matar un proceso específico de

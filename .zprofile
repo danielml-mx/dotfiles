@@ -44,33 +44,24 @@ export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv
 export WINEPREFIX="$XDG_DATA_HOME"/wineprefixes/ms-office
 export PSQL_HISTORY="$XDG_STATE_HOME/psql_history"
 
-# Making vim XDGBD compliant
-# https://blog.joren.ga/configuring/vim-xdg | Edited to fit this machine
-## Make sure syntax highlighting is re-enabled: https://wiki.archlinux.org/index.php/vim#Syntax_highlighting
-## ^^^ What?
-
-#export VIMINIT='set nocp | source ${XDG_CONFIG_HOME}/vim/vimrc'
-#export MYVIMRC=$XDG_CONFIG_HOME/vim/vimrc
-#export VIMINIT='source $MYVIMRC'
-
 # Other settings for programs
-#export MOZ_ENABLE_WAYLAND=1
-#export MOZ_ENABLE_WAYLAND=0
-#export MOZ_USE_XINPUT2=1
 export GITSTATUS_CACHE_DIR=$XDG_CONFIG_HOME/zsh/gitstatus-bin
+#export GTK_USE_PORTAL=0
 
 # Preferent programs
 export TERMCMD="st"
 export MANPAGER="nvim +Man\!"
 export EDITOR=nvim
 export VISUAL=nvim
-#export GTK_USE_PORTAL=0
-
 
 # Personal variables
-#export WALLS_DIR=$HOME/downs/wallpapers/mty_bw.jpg
-export WALLS_DIR=$HOME/downs/wallpapers/my_lion.png
-export LOCK_WALLPAPER=/tmp/lockwall.png
+# - WALLS_DIR: 
+#   * directorio de imágenes utilizables como fondo, 
+#     puede apuntar a una sola imagen
+#   * ej. $HOME/wallpaper.jpg
+# - LOCK_WALLPAPER: 
+#   * ubicación + nombre donde irá la imagen de
+#     bloqueo de pantalla
+#   * ej. /tmp/lockwall.png
+source $ZDOTDIR/personal
 
-# Temporary sioyek fix
-export QT_QPA_PLATFORM=xcb
